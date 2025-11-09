@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Retro Cat Love — Kisses</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="page kisses-page">
+  <div class="kisses-bg">
+    <h1 class="section-title">Leave a Kiss</h1>
+    <div id="kissLayer" class="kiss-layer"></div>
+
+    <div class="bottom-controls">
+      <a class="home-link" href="meadow.html">🏠 Home</a>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop></audio>
+
+  <script src="js/sound.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const layer = document.getElementById('kissLayer');
+      layer.addEventListener('click', (e) => {
+        const x = e.offsetX;
+        const y = e.offsetY;
+        const kiss = document.createElement('img');
+        kiss.src = 'sprites/heart.png';
+        kiss.className = 'kiss-sticker';
+        kiss.style.left = (x - 16) + 'px';
+        kiss.style.top = (y - 16) + 'px';
+        layer.appendChild(kiss);
+        Sounds.kiss.currentTime = 0;
+        Sounds.kiss.play();
+        kiss.classList.add('pop');
+      });
+    });
+  </script>
+</body>
+</html>

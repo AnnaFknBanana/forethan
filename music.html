@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Retro Cat Love — Music</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="page music-page">
+  <div class="music-bg">
+    <h1 class="section-title">Retro Mix</h1>
+    <ul class="song-list">
+      <li><a target="_blank" rel="noopener" href="https://open.spotify.com/track/1">🎵 Retro Beat 1</a></li>
+      <li><a target="_blank" rel="noopener" href="https://open.spotify.com/track/2">🎵 Chiptune Love</a></li>
+      <li><a target="_blank" rel="noopener" href="https://open.spotify.com/track/3">🎵 Pixel Waltz</a></li>
+    </ul>
+
+    <div class="bottom-controls">
+      <a class="home-link" href="meadow.html">🏠 Home</a>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop></audio>
+
+  <script src="js/sound.js"></script>
+  <script>
+    // Subtle floating hearts in background
+    document.addEventListener('DOMContentLoaded', () => {
+      const layer = document.querySelector('.music-bg');
+      // create a few floating hearts as decorative elements
+      for (let i=0;i<8;i++){
+        const h = document.createElement('img');
+        h.src = 'sprites/heart.png';
+        h.className = 'floating-heart';
+        h.style.left = (Math.random()*90)+'%';
+        h.style.top = (10+Math.random()*60)+'%';
+        layer.appendChild(h);
+      }
+    });
+  </script>
+</body>
+</html>

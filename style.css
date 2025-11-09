@@ -1,0 +1,95 @@
+/* Global pixel style */
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; }
+.page { width:100%; height:100vh; overflow:hidden; background:#111; color:#fff; image-rendering: pixelated; }
+
+/* Colors */
+.purple-sky { background: linear-gradient(#6b4fb8, #c39be9); height:100%; width:100%; position:relative; }
+.lightblue-sky { background: linear-gradient(#9fd8f6, #cfeefe); height:60%; width:100%; position:relative; }
+.ground { position:absolute; bottom:0; left:0; width:100%; height:40%; background: linear-gradient(#6fcf97,#38a169); display:flex; align-items:flex-end; justify-content:center; }
+
+.center-screen { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+
+.pixel-btn {
+  background: linear-gradient(#ffe6f3,#ffd1ea);
+  color:#333;
+  border:4px solid #f0a6d6;
+  padding:14px 30px;
+  font-size:14px;
+  cursor:pointer;
+  border-radius:6px;
+  image-rendering: pixelated;
+  transition: transform 0.12s ease;
+}
+
+.pixel-btn:hover { transform: scale(1.08); }
+
+.play-btn {
+  font-size:18px;
+  padding:20px 40px;
+  box-shadow: 0 6px 0 #9b6ca3;
+}
+
+/* clouds - pixel blocks */
+.cloud { width:120px; height:40px; background:rgba(255,255,255,0.9); position:absolute; border-radius:6px; filter:drop-shadow(0 2px 0 rgba(0,0,0,0.1)); image-rendering: pixelated; }
+.cloud-1 { left:10%; top:12%; transform:scale(1.2); animation: cloudMove 8s linear infinite; }
+.cloud-2 { left:50%; top:8%; transform:scale(0.9); animation: cloudMove 10s linear infinite; }
+.cloud-3 { left:75%; top:18%; transform:scale(0.8); animation: cloudMove 12s linear infinite; }
+
+@keyframes cloudMove {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+  100% { transform: translateX(0); }
+}
+
+/* Cats */
+.cat { position:absolute; bottom:12%; width:96px; height:96px; image-rendering: pixelated; }
+.cat img { width:100%; height:100%; image-rendering: pixelated; display:block; }
+#boyCat { left:8%; }
+#girlCat { right:14%; }
+
+/* Icon menu */
+.icon-menu { position:absolute; bottom:40%; left:50%; transform:translateX(-50%); display:flex; gap:18px; }
+.icon-btn { width:60px; height:60px; border-radius:8px; font-size:28px; border:3px solid #ffffff33; background:linear-gradient(#ffe6f3,#ffd1ea); cursor:pointer; position:relative; }
+
+/* hidden helper */
+.hidden { display:none; }
+
+/* envelope */
+.pixel-envelope { width:300px; height:200px; margin:80px auto; position:relative; background:#fff0e6; border:4px solid #f0a6d6; display:flex; align-items:center; justify-content:center; }
+.envelope-inner { width:260px; height:160px; background:#fffef8; border:2px dashed #ffd1ea; padding:12px; overflow:auto; }
+.letter-text { color:#4b2b5e; font-size:11px; line-height:1.3; }
+
+/* scrapbook */
+.book { width:720px; height:420px; margin:40px auto; background:linear-gradient(#fff7e6,#ffeef7); border:6px solid #e0bede; padding:20px; }
+.page-contents { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; align-items:center; }
+.page-contents img { width:220px; height:140px; object-fit:cover; border:4px solid #f0d7e8; cursor:pointer; transition: transform .12s; image-rendering: pixelated; }
+.page-contents img:hover { transform: scale(1.06); }
+
+/* kisses */
+.kiss-layer { width:100%; height:80vh; position:relative; background: linear-gradient(#ffdff6,#f9e6ff); }
+
+/* stickers */
+.kiss-sticker { width:48px; height:48px; position:absolute; transform-origin:center; pointer-events:none; animation: stickerPop .5s ease; image-rendering: pixelated; }
+
+/* small decorations */
+.floating-heart { width:22px; height:22px; position:absolute; opacity:0.9; animation: floatSlow 6s ease-in-out infinite; }
+
+@keyframes floatSlow {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+  100% { transform: translateY(0); }
+}
+
+/* home link */
+.home-link, .home-icon a { color:#2b2b2b; text-decoration:none; background:#fff; padding:8px 12px; border-radius:6px; border:3px solid #ffd1ea; }
+
+/* pixel rendering for images */
+img { image-rendering: pixelated; }
+
+/* Fugly fallback for small screens */
+@media (max-width:720px) {
+  .book { width:94%; height:auto; padding:12px; }
+  .page-contents img { width:48%; height:120px; }
+  .cat { width:64px; height:64px; }
+}

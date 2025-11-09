@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Retro Cat Love — Scrapbook</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="page scrapbook-page">
+  <div class="scrapbook-bg">
+    <div class="book">
+      <div id="pageContents" class="page-contents">
+        <!-- page images -->
+      </div>
+
+      <div class="book-controls">
+        <button id="prevPage" class="pixel-btn">◀</button>
+        <button id="nextPage" class="pixel-btn">▶</button>
+      </div>
+    </div>
+
+    <div class="bottom-controls">
+      <a class="home-link" href="meadow.html">🏠 Home</a>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop></audio>
+
+  <script src="js/sound.js"></script>
+  <script src="js/scrapbook.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Scrapbook.init();
+    });
+  </script>
+</body>
+</html>

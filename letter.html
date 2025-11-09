@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Retro Cat Love — Letter</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="page letter-page">
+  <div class="letter-bg">
+    <div class="pixel-envelope">
+      <img src="sprites/heart.png" class="envelope-heart" alt="heart" />
+      <div id="envelopeInner" class="envelope-inner hidden">
+        <div class="letter-paper">
+          <pre class="letter-text">
+Dear Pixel One,
+
+You make my pixels glitter.
+Will you be my forever player two?
+
+- Pixel Cat
+          </pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="openEnvelope" class="pixel-btn">Open</button>
+      <a class="home-link" href="meadow.html">🏠 Home</a>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop></audio>
+
+  <script src="js/sound.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Envelope interaction
+    document.addEventListener('DOMContentLoaded', () => {
+      const openBtn = document.getElementById('openEnvelope');
+      const inner = document.getElementById('envelopeInner');
+      const chime = Sounds.chime;
+      openBtn.addEventListener('click', () => {
+        inner.classList.toggle('hidden');
+        chime.play();
+      });
+    });
+  </script>
+</body>
+</html>
